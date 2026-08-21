@@ -72,10 +72,11 @@
     ]
   },
   "scripts": {
+    "prepublishOnly": "pnpm build && pnpm attw",
     "tsc": "tsc",
     "tsc-prod": "tsc -p tsconfig-prod.json",
     "attw": "attw --pack . --profile node16 --profile esm-only",
-    "build": "rollup -c",
+    "build": "rollup -c && pnpm tsc-prod",
     "test": "npm run lint && npm run unit-test",
     "lint": "eslint .",
     "unit-test": "c8 mocha --require @babel/register --require chai/register-expect.js test/**",
