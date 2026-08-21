@@ -9,7 +9,7 @@
     "types": "./dist/utils.d.ts",
     "import": "./dist/esutils.esm.min.js"
   },
-  "version": "2.0.4-dev",
+  "version": "3.0.0",
   "engines": {
     "node": "^22.16.0 || >=24.0.0"
   },
