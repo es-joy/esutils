@@ -1,8 +1,9 @@
 # CHANGES for @es-joy/esutils
 
-## Unreleased
+## 3.0.1
 
 - fix: support Node ^20.19.0 || ^22.13.0 || >=24
+- chore: update estree and devDeps. (including update to Unicode 18)
 
 ## 3.0.0
 

@@ -8,6 +8,7 @@ import regenerate from 'regenerate';
 // Which Unicode version should be used?
 import pkg from '../package.json' with {type: 'json'};
 
+// eslint-disable-next-line n/no-unsupported-features/node-builtins -- Build step only
 const __dirname = import.meta.dirname;
 
 const dependencies = Object.keys(pkg.devDependencies);
@@ -23,7 +24,7 @@ const version = unicodeDep.match(/\D+(?<version>.+)$/v)?.groups?.version ?? '';
  * @returns {Promise<string[]>}
  */
 const get = async function (what) {
-  return (await import(`@unicode/unicode-${version}/${what}/code-points.js`)).default;
+  return (await import(`@unicode/unicode-${version}/${what}/code-points.mjs`)).default;
 };
 
 // Get the Unicode categories needed to construct the ES5 regex.

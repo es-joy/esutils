@@ -127,10 +127,7 @@ function isSourceElement (node) {
 function trailingStatement (node) {
   switch (node.type) {
   case 'IfStatement':
-    if (node.alternate !== null && node.alternate !== undefined) {
-      return node.alternate;
-    }
-    return node.consequent;
+    return node.alternate ?? node.consequent;
 
   case 'LabeledStatement':
   case 'ForStatement':
@@ -149,10 +146,7 @@ function trailingStatement (node) {
  * @returns {boolean}
  */
 function isProblematicIfStatement (node) {
-  if (node.type !== 'IfStatement') {
-    return false;
-  }
-  if (node.alternate === null || node.alternate === undefined) {
+  if ((node.type !== 'IfStatement') || node.alternate === null || node.alternate === undefined) {
     return false;
   }
   let current = node.consequent;
